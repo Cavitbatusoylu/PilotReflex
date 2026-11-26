@@ -1,0 +1,175 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PilotReflexChallenge.RecordsWindow"
+        Title="Kayıtları Düzenle - Pilot Reflex Challenge"
+        Icon="/Assets/app.ico"
+        Width="820"
+        Height="640"
+        MinWidth="640"
+        MinHeight="480">
+
+    <Grid Margin="20"
+          RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
+
+        <!-- BASLIK -->
+
+        <TextBlock Text="BUGÜNKÜ KAYITLAR"
+                   FontSize="22"
+                   FontWeight="Bold"/>
+
+        <TextBlock Grid.Row="1"
+                   Text="İsim düzeltmek veya kaydı silmek için listeden seçin. Silinen kayıtlar Excel'de 'Silinenler' sayfasına taşınır, kaybolmaz."
+                   Opacity="0.7"
+                   TextWrapping="Wrap"
+                   Margin="0,4,0,12"/>
+
+        <!-- ARAMA -->
+
+        <TextBox Grid.Row="2"
+                 x:Name="SearchInput"
+                 PlaceholderText="İsimle ara..."
+                 Margin="0,0,0,10"/>
+
+        <!-- LISTE -->
+
+        <Grid Grid.Row="3"
+              RowDefinitions="Auto,*">
+
+            <Grid ColumnDefinitions="70,*,120,230"
+                  Margin="12,0,12,6">
+
+                <TextBlock Text="SAAT"
+                           Opacity="0.6"
+                           FontSize="12"/>
+
+                <TextBlock Grid.Column="1"
+                           Text="AD SOYAD"
+                           Opacity="0.6"
+                           FontSize="12"/>
+
+                <TextBlock Grid.Column="2"
+                           Text="EN İYİ"
+                           Opacity="0.6"
+                           FontSize="12"/>
+
+                <TextBlock Grid.Column="3"
+                           Text="DENEMELER (ms)"
+                           Opacity="0.6"
+                           FontSize="12"/>
+
+            </Grid>
+
+            <ListBox Grid.Row="1"
+                     x:Name="RecordsList">
+
+                <ListBox.ItemTemplate>
+
+                    <DataTemplate x:CompileBindings="False">
+
+                        <Grid ColumnDefinitions="70,*,120,230">
+
+                            <TextBlock Text="{Binding Time}"
+                                       Opacity="0.7"/>
+
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding Name}"
+                                       TextTrimming="CharacterEllipsis"/>
+
+                            <TextBlock Grid.Column="2"
+                                       Text="{Binding Best}"
+                                       Foreground="LightGreen"/>
+
+                            <TextBlock Grid.Column="3"
+                                       Text="{Binding Attempts}"
+                                       Opacity="0.7"/>
+
+                        </Grid>
+
+                    </DataTemplate>
+
+                </ListBox.ItemTemplate>
+
+            </ListBox>
+
+        </Grid>
+
+        <!-- DUZENLEME -->
+
+        <Border Grid.Row="4"
+                Background="#182536"
+                CornerRadius="8"
+                Padding="15"
+                Margin="0,12,0,0">
+
+            <StackPanel Spacing="10">
+
+                <Grid ColumnDefinitions="*,*,Auto,Auto">
+
+                    <TextBox x:Name="EditFirstName"
+                             PlaceholderText="Ad"
+                             IsEnabled="False"
+                             Margin="0,0,10,0"/>
+
+                    <TextBox Grid.Column="1"
+                             x:Name="EditLastName"
+                             PlaceholderText="Soyad"
+                             IsEnabled="False"
+                             Margin="0,0,10,0"/>
+
+                    <Button Grid.Column="2"
+                            x:Name="SaveNameButton"
+                            Content="İsmi Kaydet"
+                            Background="#2563EB"
+                            Foreground="White"
+                            IsEnabled="False"
+                            Click="SaveName_Click"
+                            Margin="0,0,10,0"/>
+
+                    <Button Grid.Column="3"
+                            x:Name="DeleteButton"
+                            Content="Kaydı Sil"
+                            Background="#7F1D1D"
+                            Foreground="White"
+                            IsEnabled="False"
+                            Click="Delete_Click"/>
+
+                </Grid>
+
+                <!-- SILME ONAYI -->
+
+                <Grid x:Name="ConfirmPanel"
+                      ColumnDefinitions="*,Auto,Auto"
+                      IsVisible="False">
+
+                    <TextBlock x:Name="ConfirmText"
+                               Foreground="#FCA5A5"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"/>
+
+                    <Button Grid.Column="1"
+                            Content="Evet, sil"
+                            Background="#B91C1C"
+                            Foreground="White"
+                            Click="ConfirmDelete_Click"
+                            Margin="10,0,10,0"/>
+
+                    <Button Grid.Column="2"
+                            Content="Vazgeç"
+                            Click="CancelDelete_Click"/>
+
+                </Grid>
+
+            </StackPanel>
+
+        </Border>
+
+        <!-- DURUM -->
+
+        <TextBlock Grid.Row="5"
+                   x:Name="StatusText"
+                   Margin="0,10,0,0"
+                   TextWrapping="Wrap"/>
+
+    </Grid>
+
+</Window>

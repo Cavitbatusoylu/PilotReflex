@@ -1,0 +1,367 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PilotReflexChallenge.LeaderboardWindow"
+        Title="Pilot Reflex Challenge - Top 10"
+        Icon="/Assets/app.ico"
+        Width="1200"
+        Height="800"
+        Background="#080F1D"
+        Foreground="White">
+
+    <Window.Styles>
+
+        <!-- YENI REKOR yazisi nabiz gibi atar -->
+        <Style Selector="TextBlock.pulse">
+            <Style.Animations>
+                <Animation Duration="0:0:0.7"
+                           IterationCount="Infinite"
+                           PlaybackDirection="Alternate">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="1"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0.55"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+    </Window.Styles>
+
+    <Panel>
+
+        <Grid Margin="30,24"
+              RowDefinitions="Auto,Auto,*,Auto,Auto">
+
+            <!-- BASLIK: logo | baslik | QR kod -->
+
+            <Grid ColumnDefinitions="190,*,190">
+
+                <Image x:Name="LogoImage"
+                       MaxHeight="100"
+                       MaxWidth="180"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                       IsVisible="False"/>
+
+                <StackPanel Grid.Column="1"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="5">
+
+                    <TextBlock Text="DİJİTAL AHİ TOPLULUĞU"
+                               FontSize="18"
+                               Foreground="#94A3B8"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="PILOT REFLEX CHALLENGE"
+                               FontSize="40"
+                               FontWeight="Bold"
+                               Foreground="#38BDF8"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="GÜNÜN EN İYİ 10 SKORU"
+                               FontSize="20"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+                <StackPanel x:Name="QrPanel"
+                            Grid.Column="2"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Spacing="4"
+                            IsVisible="False">
+
+                    <Border Background="White"
+                            CornerRadius="8"
+                            Padding="5"
+                            HorizontalAlignment="Center">
+
+                        <Image x:Name="QrImage"
+                               Width="92"
+                               Height="92"
+                               RenderOptions.BitmapInterpolationMode="None"/>
+
+                    </Border>
+
+                    <TextBlock x:Name="QrCaption"
+                               FontSize="14"
+                               Foreground="#94A3B8"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               MaxWidth="180"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Grid>
+
+            <!-- ILK UC YARISMACI -->
+
+            <Grid Grid.Row="1"
+                  ColumnDefinitions="*,*,*"
+                  Margin="0,16,0,12">
+
+                <!-- IKINCI -->
+
+                <Border x:Name="SecondCard"
+                        Grid.Column="0"
+                        Background="#172236"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,0,10,0">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="2"
+                                   FontSize="38"
+                                   Foreground="#C0C0C0"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock x:Name="SecondName"
+                                   Text="---"
+                                   FontSize="24"
+                                   TextTrimming="CharacterEllipsis"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock x:Name="SecondScore"
+                                   Text="--- ms"
+                                   FontSize="26"
+                                   Foreground="#C0C0C0"
+                                   HorizontalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- BIRINCI -->
+
+                <Border x:Name="FirstCard"
+                        Grid.Column="1"
+                        Background="#172236"
+                        BorderBrush="#FBBF24"
+                        BorderThickness="2"
+                        CornerRadius="12"
+                        Padding="20">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="1"
+                                   FontSize="48"
+                                   Foreground="#FBBF24"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock x:Name="FirstName"
+                                   Text="---"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   TextTrimming="CharacterEllipsis"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock x:Name="FirstScore"
+                                   Text="--- ms"
+                                   FontSize="32"
+                                   Foreground="#FBBF24"
+                                   HorizontalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- UCUNCU -->
+
+                <Border x:Name="ThirdCard"
+                        Grid.Column="2"
+                        Background="#172236"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="10,0,0,0">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="3"
+                                   FontSize="38"
+                                   Foreground="#CD7F32"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock x:Name="ThirdName"
+                                   Text="---"
+                                   FontSize="24"
+                                   TextTrimming="CharacterEllipsis"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock x:Name="ThirdScore"
+                                   Text="--- ms"
+                                   FontSize="26"
+                                   Foreground="#CD7F32"
+                                   HorizontalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+            <!-- 4-10 ARASI YARISMACILAR -->
+
+            <ItemsControl Grid.Row="2"
+                          x:Name="RankingList">
+
+                <ItemsControl.ItemsPanel>
+
+                    <ItemsPanelTemplate>
+
+                        <UniformGrid Rows="7"
+                                     Columns="1"/>
+
+                    </ItemsPanelTemplate>
+
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+
+                    <DataTemplate x:CompileBindings="False">
+
+                        <Border Background="{Binding Background}"
+                                BorderBrush="{Binding Border}"
+                                BorderThickness="2"
+                                CornerRadius="6"
+                                Padding="15,0"
+                                Margin="0,2">
+
+                            <TextBlock Text="{Binding Text}"
+                                       FontSize="22"
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center"/>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </ItemsControl.ItemTemplate>
+
+            </ItemsControl>
+
+            <!-- SON YARISMACI -->
+
+            <Border Grid.Row="3"
+                    x:Name="LatestCard"
+                    Background="#0C2D48"
+                    BorderBrush="#38BDF8"
+                    BorderThickness="2"
+                    CornerRadius="10"
+                    Padding="20,8"
+                    Margin="0,10,0,0"
+                    IsVisible="False">
+
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+
+                    <TextBlock Text="SON YARIŞMACI"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="#38BDF8"
+                               VerticalAlignment="Center"
+                               Margin="0,0,20,0"/>
+
+                    <TextBlock Grid.Column="1"
+                               x:Name="LatestName"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Column="2"
+                               x:Name="LatestScore"
+                               FontSize="28"
+                               Foreground="LightGreen"
+                               VerticalAlignment="Center"
+                               Margin="20,0"/>
+
+                    <TextBlock Grid.Column="3"
+                               x:Name="LatestRank"
+                               FontSize="24"
+                               Foreground="#FBBF24"
+                               VerticalAlignment="Center"/>
+
+                </Grid>
+
+            </Border>
+
+            <!-- ALT BILGI -->
+
+            <Grid Grid.Row="4"
+                  ColumnDefinitions="*,Auto"
+                  Margin="0,10,0,0">
+
+                <TextBlock Text="REFLEKSLERİNİ TEST ET!"
+                           Foreground="#94A3B8"/>
+
+                <TextBlock Grid.Column="1"
+                           Text="CANLI SKOR TABLOSU"
+                           Foreground="LightGreen"/>
+
+            </Grid>
+
+        </Grid>
+
+        <!-- YENI REKOR KUTLAMASI (tum ekrani kaplar) -->
+
+        <Border x:Name="RecordOverlay"
+                Background="#EE080F1D"
+                Opacity="0"
+                IsHitTestVisible="False">
+
+            <Border.Transitions>
+                <Transitions>
+                    <DoubleTransition Property="Opacity"
+                                      Duration="0:0:0.5"/>
+                </Transitions>
+            </Border.Transitions>
+
+            <StackPanel x:Name="RecordContent"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="18"
+                        RenderTransform="scale(0.6)">
+
+                <StackPanel.Transitions>
+                    <Transitions>
+                        <TransformOperationsTransition
+                            Property="RenderTransform"
+                            Duration="0:0:0.6"
+                            Easing="BackEaseOut"/>
+                    </Transitions>
+                </StackPanel.Transitions>
+
+                <TextBlock Text="YENİ REKOR!"
+                           Classes="pulse"
+                           FontSize="96"
+                           FontWeight="Black"
+                           Foreground="#FBBF24"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock x:Name="RecordName"
+                           FontSize="52"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock x:Name="RecordScore"
+                           FontSize="64"
+                           FontWeight="Bold"
+                           Foreground="#38BDF8"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock x:Name="RecordPrevious"
+                           FontSize="22"
+                           Foreground="#94A3B8"
+                           HorizontalAlignment="Center"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </Panel>
+
+</Window>

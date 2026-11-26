@@ -1,0 +1,271 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PilotReflexChallenge.MainWindow"
+        Title="Pilot Reflex Challenge"
+        Icon="/Assets/app.ico"
+        Width="1000"
+        Height="800"
+        MinWidth="750"
+        MinHeight="700">
+
+    <Grid Margin="25"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,120">
+
+        <!-- BASLIK -->
+
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto,Auto"
+              Margin="0,0,0,20">
+
+            <StackPanel VerticalAlignment="Center">
+
+                <TextBlock Text="PILOT REFLEX CHALLENGE"
+                           FontSize="28"
+                           FontWeight="Bold"/>
+
+                <TextBlock Text="Dijital Ahi Topluluğu"
+                           Opacity="0.7"/>
+
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="Kayıtlar"
+                    Click="OpenRecords_Click"
+                    ToolTip.Tip="Bugünkü kayıtlarda isim düzelt veya kayıt sil."
+                    VerticalAlignment="Center"
+                    Margin="0,0,10,0"/>
+
+            <Button Grid.Column="2"
+                    Content="Ayarlar"
+                    Click="OpenSettings_Click"
+                    ToolTip.Tip="Skor ekranı logosu ve QR kodu."
+                    VerticalAlignment="Center"/>
+
+        </Grid>
+
+        <!-- SERI PORT KONTROLU -->
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,Auto,Auto,Auto"
+              Margin="0,0,0,10">
+
+            <ComboBox x:Name="PortComboBox"
+                      HorizontalAlignment="Stretch"
+                      PlaceholderText="Seri port seçiniz"/>
+
+            <Button Grid.Column="1"
+                    Content="Yenile"
+                    Click="RefreshPorts_Click"
+                    ToolTip.Tip="Liste kart takılıp çıkarıldığında kendiliğinden de yenilenir."
+                    Margin="10,0,0,0"/>
+
+            <Button Grid.Column="2"
+                    Content="Bağlan"
+                    Click="Connect_Click"
+                    Margin="10,0,0,0"/>
+
+            <Button Grid.Column="3"
+                    Content="Bağlantıyı Kes"
+                    Click="Disconnect_Click"
+                    Margin="10,0,0,0"/>
+
+        </Grid>
+
+        <!-- BAGLANTI DURUMU -->
+
+        <TextBlock Grid.Row="2"
+                   x:Name="ConnectionStatus"
+                   Text="Bağlantı yok"
+                   Foreground="OrangeRed"
+                   Margin="0,0,0,15"/>
+
+        <!-- YARISMACI BILGILERI -->
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*,Auto,Auto"
+              Margin="0,0,0,15">
+
+            <TextBox x:Name="FirstNameInput"
+                     PlaceholderText="Yarışmacı adı"
+                     Margin="0,0,10,0"/>
+
+            <TextBox Grid.Column="1"
+                     x:Name="LastNameInput"
+                     PlaceholderText="Yarışmacı soyadı (Enter: başlat)"
+                     Margin="0,0,10,0"/>
+
+            <Button Grid.Column="2"
+                    x:Name="StartButton"
+                    Content="1. DENEMEYİ BAŞLAT"
+                    Background="#2563EB"
+                    Foreground="White"
+                    IsEnabled="False"
+                    Click="Start_Click"/>
+
+            <Button Grid.Column="3"
+                    Content="İptal Et"
+                    Click="Reset_Click"
+                    Margin="10,0,0,0"/>
+
+        </Grid>
+
+        <!-- UC DENEME PANELI -->
+
+        <Grid Grid.Row="4"
+              ColumnDefinitions="*,*,*"
+              Margin="0,0,0,15">
+
+            <Border Background="#182536"
+                    CornerRadius="8"
+                    Padding="15"
+                    Margin="0,0,10,0">
+
+                <StackPanel Spacing="8">
+
+                    <TextBlock Text="1. DENEME"
+                               Foreground="LightGray"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="Attempt1Text"
+                               Text="--- ms"
+                               FontSize="24"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <Border Grid.Column="1"
+                    Background="#182536"
+                    CornerRadius="8"
+                    Padding="15"
+                    Margin="0,0,10,0">
+
+                <StackPanel Spacing="8">
+
+                    <TextBlock Text="2. DENEME"
+                               Foreground="LightGray"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="Attempt2Text"
+                               Text="--- ms"
+                               FontSize="24"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <Border Grid.Column="2"
+                    Background="#182536"
+                    CornerRadius="8"
+                    Padding="15">
+
+                <StackPanel Spacing="8">
+
+                    <TextBlock Text="3. DENEME"
+                               Foreground="LightGray"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="Attempt3Text"
+                               Text="--- ms"
+                               FontSize="24"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+        <!-- EN IYI SKOR -->
+
+        <Border Grid.Row="5"
+                Background="#182536"
+                CornerRadius="8"
+                Padding="20"
+                Margin="0,0,0,15">
+
+            <StackPanel Spacing="6"
+                        HorizontalAlignment="Center">
+
+                <TextBlock Text="EN İYİ REFLEKS SÜRESİ"
+                           Foreground="LightGray"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock x:Name="ResultText"
+                           Text="--- ms"
+                           FontSize="42"
+                           FontWeight="Bold"
+                           Foreground="LightGreen"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock x:Name="TestStatus"
+                           Text="Sistem bekleniyor"
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock x:Name="AttemptCountText"
+                           Text="0/3 geçerli deneme"
+                           Foreground="LightGray"
+                           HorizontalAlignment="Center"/>
+
+            </StackPanel>
+
+        </Border>
+
+        <!-- SKOR TABLOSU -->
+
+        <Grid Grid.Row="6"
+              RowDefinitions="Auto,*"
+              Margin="0,0,0,15">
+
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+
+                <TextBlock Text="GÜNÜN EN İYİ 10 SKORU"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Column="1"
+                           x:Name="ParticipantCount"
+                           Text="Yarışmacı: 0"
+                           VerticalAlignment="Center"
+                           Margin="0,0,15,0"/>
+
+                <Button Grid.Column="2"
+                        Content="Excel Klasörü"
+                        Click="OpenExcelFolder_Click"
+                        ToolTip.Tip="Günlük sonuç dosyalarının bulunduğu klasörü açar."
+                        Margin="0,0,10,0"/>
+
+                <Button Grid.Column="3"
+                        Content="Canlı Skor Ekranı"
+                        Click="OpenLeaderboard_Click"
+                        ToolTip.Tip="İkinci ekran bağlıysa orada tam ekran açılır. F11: tam ekran, Esc: pencereye dön."/>
+
+            </Grid>
+
+            <ListBox Grid.Row="1"
+                     x:Name="Leaderboard"
+                     Margin="0,10,0,0"/>
+
+        </Grid>
+
+        <!-- HABERLESME KONSOLU -->
+
+        <TextBox Grid.Row="7"
+                 x:Name="ConsoleOutput"
+                 IsReadOnly="True"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 FontFamily="Menlo, Consolas, monospace"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+
+    </Grid>
+
+</Window>

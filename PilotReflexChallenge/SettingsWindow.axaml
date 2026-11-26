@@ -1,0 +1,172 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PilotReflexChallenge.SettingsWindow"
+        Title="Ayarlar - Pilot Reflex Challenge"
+        Icon="/Assets/app.ico"
+        Width="640"
+        Height="560"
+        MinWidth="560"
+        MinHeight="520"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="20"
+          RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+        <TextBlock Text="CANLI SKOR EKRANI"
+                   FontSize="22"
+                   FontWeight="Bold"/>
+
+        <TextBlock Grid.Row="1"
+                   Text="Logo skor ekranının sol üstünde, QR kod sağ üstünde görünür. Boş bırakılanlar gösterilmez."
+                   Opacity="0.7"
+                   TextWrapping="Wrap"
+                   Margin="0,4,0,16"/>
+
+        <!-- LOGO -->
+
+        <Border Grid.Row="2"
+                Background="#182536"
+                CornerRadius="8"
+                Padding="15"
+                Margin="0,0,0,12">
+
+            <Grid ColumnDefinitions="110,*">
+
+                <Border Background="#0B1220"
+                        CornerRadius="6"
+                        Width="96"
+                        Height="96">
+
+                    <Panel>
+
+                        <Image x:Name="LogoPreview"
+                               Stretch="Uniform"
+                               Margin="6"/>
+
+                        <TextBlock x:Name="NoLogoText"
+                                   Text="Logo yok"
+                                   Opacity="0.5"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+
+                    </Panel>
+
+                </Border>
+
+                <StackPanel Grid.Column="1"
+                            Spacing="10"
+                            VerticalAlignment="Center">
+
+                    <TextBlock Text="Topluluk logosu"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Text="PNG, JPG, BMP, GIF veya WEBP. Şeffaf arka planlı PNG en iyi sonucu verir."
+                               Opacity="0.7"
+                               FontSize="12"
+                               TextWrapping="Wrap"/>
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="10">
+
+                        <Button Content="Logo Seç..."
+                                Click="PickLogo_Click"/>
+
+                        <Button x:Name="RemoveLogoButton"
+                                Content="Kaldır"
+                                Click="RemoveLogo_Click"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+        <!-- QR KOD -->
+
+        <Border Grid.Row="3"
+                Background="#182536"
+                CornerRadius="8"
+                Padding="15">
+
+            <Grid ColumnDefinitions="*,Auto">
+
+                <StackPanel Spacing="8"
+                            Margin="0,0,15,0">
+
+                    <TextBlock Text="QR kod bağlantısı"
+                               FontWeight="Bold"/>
+
+                    <TextBox x:Name="QrLinkInput"
+                             PlaceholderText="https://instagram.com/..."/>
+
+                    <TextBlock Text="QR altındaki yazı"
+                               FontWeight="Bold"
+                               Margin="0,8,0,0"/>
+
+                    <TextBox x:Name="QrCaptionInput"
+                             PlaceholderText="Bizi takip edin!"/>
+
+                    <TextBlock Text="Telefon kamerasıyla okutup bağlantının doğru açıldığını kontrol edin."
+                               Opacity="0.7"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Margin="0,6,0,0"/>
+
+                </StackPanel>
+
+                <Border Grid.Column="1"
+                        Background="White"
+                        CornerRadius="6"
+                        Padding="6"
+                        Width="150"
+                        Height="150"
+                        VerticalAlignment="Top">
+
+                    <Panel>
+
+                        <Image x:Name="QrPreview"
+                               RenderOptions.BitmapInterpolationMode="None"/>
+
+                        <TextBlock x:Name="NoQrText"
+                                   Text="QR yok"
+                                   Foreground="#64748B"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+
+                    </Panel>
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+        <!-- BUTONLAR -->
+
+        <Grid Grid.Row="4"
+              ColumnDefinitions="*,Auto,Auto"
+              Margin="0,16,0,0">
+
+            <TextBlock x:Name="StatusText"
+                       Foreground="OrangeRed"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center"/>
+
+            <Button Grid.Column="1"
+                    Content="Vazgeç"
+                    Click="Cancel_Click"
+                    Margin="10,0"/>
+
+            <Button Grid.Column="2"
+                    Content="Kaydet"
+                    Background="#2563EB"
+                    Foreground="White"
+                    Click="Save_Click"/>
+
+        </Grid>
+
+    </Grid>
+
+</Window>

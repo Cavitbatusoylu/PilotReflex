@@ -1,0 +1,17 @@
+# Derleme ciktilari
+bin/
+obj/
+
+# Hazir Windows surumu (exe 100 MB'tan buyuk; GitHub Releases uzerinden dagitilir)
+Windows-Surumu/
+*.exe
+
+# Gelistirme ortami
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Uygulamanin gecici dosyalari
+*.tmp.xlsx
