@@ -14,7 +14,7 @@
     <AssemblyTitle>Pilot Reflex Challenge</AssemblyTitle>
     <Company>Dijital Ahi Topluluğu</Company>
     <Copyright>Dijital Ahi Topluluğu</Copyright>
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
   </PropertyGroup>
 
   <!-- dotnet publish: kurulum ve .NET gerektirmeyen tek dosya exe -->
@@ -22,6 +22,9 @@
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- Exe icindeki dosyalar sikistirilir: ~112 MB yerine ~52 MB,
+         acilis suresi pratikte ayni. -->
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <DebugType>none</DebugType>
   </PropertyGroup>
 

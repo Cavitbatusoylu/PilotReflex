@@ -11,11 +11,15 @@ Mikrosaniye hassasiyetinde ölçüm · Canlı skor ekranı · Otomatik Excel kay
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4)
 ![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12-8B44AC)
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.2.0-38BDF8)
+[![Sürüm](https://img.shields.io/github/v/release/Cavitbatusoylu/PilotReflex?label=s%C3%BCr%C3%BCm&color=38BDF8)](../../releases/latest)
 
 **Dijital Ahi Topluluğu**
 
-[İndir](#kurulum) · [Kullanım](#etkinlik-günü-kullanımı) · [Sorun Giderme](#sorun-giderme) · [Haberleşme Protokolü](#donanım-ve-haberleşme) · [Geliştirme](#geliştirme)
+[![Windows için indir](https://img.shields.io/badge/Windows%20i%C3%A7in%20indir-PilotReflexChallenge.exe-0078D6?style=for-the-badge&logo=windows)](https://github.com/Cavitbatusoylu/PilotReflex/releases/latest/download/PilotReflexChallenge.exe)
+
+<sub>Tek dosya, kurulum gerekmez · Yeni bir bilgisayara kuruyorsanız <a href="BENİ%20OKU.txt">BENİ OKU</a> kılavuzuna bakın</sub>
+
+[Kurulum](#kurulum) · [Kullanım](#etkinlik-günü-kullanımı) · [Sorun Giderme](#sorun-giderme) · [Haberleşme Protokolü](#donanım-ve-haberleşme) · [Geliştirme](#geliştirme)
 
 </div>
 
@@ -84,7 +88,7 @@ Bu uygulama cihazı USB üzerinden yönetir, sonuçları otomatik olarak Excel'e
 
 ## Kurulum
 
-1. [**Releases**](../../releases/latest) sayfasından `PilotReflexChallenge.exe` dosyasını indirin.
+1. [**PilotReflexChallenge.exe**](https://github.com/Cavitbatusoylu/PilotReflex/releases/latest/download/PilotReflexChallenge.exe) dosyasını indirin (yaklaşık 50 MB). Önceki sürümler [Releases](../../releases) sayfasındadır.
 2. Dosyayı istediğiniz bir klasöre koyup çift tıklayın. Kurulum adımı yoktur.
 3. Windows *"Windows bilgisayarınızı korudu"* uyarısı gösterirse **Ek bilgi → Yine de çalıştır** seçin. Bu uyarı, uygulama dijital olarak imzalanmadığı için çıkar.
 4. ESP32 kartı port listesinde görünmüyorsa kartınızdaki USB-seri yongasının sürücüsünü kurun:
@@ -283,13 +287,17 @@ PilotReflexChallenge/
 
 ### Yeni sürüm yayınlama
 
-Hazır exe yaklaşık 110 MB olduğu için GitHub'ın dosya başına 100 MB sınırını aşar; bu yüzden depoya eklenmez (`.gitignore`). Yeni bir sürüm için:
+Hazır exe (yaklaşık 50 MB) depoya eklenmez (`.gitignore`): git her sürümün exe'sini kalıcı olarak saklayacağı için depo hızla büyürdü. Exe, GitHub Releases üzerinden dağıtılır; README'deki indirme bağlantısı her zaman en son sürümü indirir. Yeni bir sürüm için:
 
 1. `PilotReflexChallenge.csproj` içindeki `<Version>` değerini artırın.
 2. `Windows-Derle.bat` ile exe'yi üretin.
 3. GitHub'da **Releases → Draft a new release** ile yeni bir etiket (ör. `v1.1.0`) oluşturup `Windows-Surumu\PilotReflexChallenge.exe` dosyasını ekleyin.
 
 ## Sürüm Geçmişi
+
+**1.2.1**
+- Exe sıkıştırıldı: yaklaşık 112 MB yerine 52 MB, açılış süresi değişmedi
+- README'ye doğrudan indirme bağlantısı eklendi
 
 **1.2.0**
 - Yalnızca Windows: Mac'ten kalan kod ve Mac/Linux arayüz bileşenleri kaldırıldı, exe küçüldü
