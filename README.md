@@ -11,7 +11,7 @@ Mikrosaniye hassasiyetinde ölçüm · Canlı skor ekranı · Otomatik Excel kay
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4)
 ![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12-8B44AC)
-[![Sürüm](https://img.shields.io/github/v/release/Cavitbatusoylu/PilotReflex?label=s%C3%BCr%C3%BCm&color=38BDF8)](../../releases/latest)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.2.1-38BDF8)](../../releases/latest)
 
 **Dijital Ahi Topluluğu**
 
