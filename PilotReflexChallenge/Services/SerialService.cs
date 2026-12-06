@@ -1,7 +1,6 @@
 
 using System;
 using System.IO.Ports;
-using System.Linq;
 
 namespace PilotReflexChallenge.Services;
 
@@ -32,18 +31,6 @@ public sealed class SerialService : IDisposable
             lock (_sync)
                 return _port?.IsOpen == true;
         }
-    }
-
-    public string[] GetPorts()
-    {
-        return SerialPort.GetPortNames()
-            .Where(port =>
-                port.StartsWith("/dev/cu.usbserial") ||
-                port.StartsWith("/dev/cu.usbmodem") ||
-                port.StartsWith("COM",
-                    StringComparison.OrdinalIgnoreCase))
-            .OrderBy(port => port)
-            .ToArray();
     }
 
     public void Connect(string portName)

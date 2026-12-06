@@ -1,10 +1,11 @@
 @echo off
 rem Pilot Reflex Challenge - Windows surumunu yeniden derler.
 rem Cikti: Windows-Surumu\PilotReflexChallenge.exe (tek dosya, .NET kurulumu gerektirmez)
+rem Tek dosya / self-contained ayarlari PilotReflexChallenge.csproj icindedir.
 
 cd /d "%~dp0"
 
-dotnet publish "PilotReflexChallenge\PilotReflexChallenge.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o "Windows-Surumu"
+dotnet publish "PilotReflexChallenge\PilotReflexChallenge.csproj" -c Release -o "Windows-Surumu"
 if errorlevel 1 (
     echo.
     echo DERLEME BASARISIZ. Yukaridaki hatalari kontrol edin.

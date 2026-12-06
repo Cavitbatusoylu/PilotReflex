@@ -35,9 +35,6 @@ public static partial class PlatformHelper
     // UI thread uzerinden cagrilmalidir.
     public static void KeepAwake(bool enable)
     {
-        if (!OperatingSystem.IsWindows())
-            return;
-
         try
         {
             SetThreadExecutionState(enable
@@ -67,12 +64,6 @@ public static partial class PlatformHelper
     public static void ShowMessage(
         string text, bool error = false)
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            Console.Error.WriteLine(text);
-            return;
-        }
-
         try
         {
             MessageBox(IntPtr.Zero, text,

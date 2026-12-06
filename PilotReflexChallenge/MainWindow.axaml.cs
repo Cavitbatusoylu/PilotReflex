@@ -223,7 +223,7 @@ public partial class MainWindow : Window
             (PortComboBox.SelectedItem as PortInfo)?.Name;
 
         string[] oldNames = _knownPorts;
-        string[] names = _serial.GetPorts();
+        string[] names = PortDiscovery.GetPortNames();
 
         _knownPorts = names;
         _lastPortScan = Stopwatch.GetTimestamp();
@@ -259,7 +259,7 @@ public partial class MainWindow : Window
 
         try
         {
-            names = _serial.GetPorts();
+            names = PortDiscovery.GetPortNames();
         }
         catch
         {

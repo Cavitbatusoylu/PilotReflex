@@ -52,8 +52,14 @@ public static class SettingsService
     {
         Directory.CreateDirectory(PlatformHelper.DataFolder);
 
-        File.WriteAllText(SettingsPath,
+        // Once gecici dosyaya yazilir; yarim kalan kayit
+        // ayar dosyasini bozmaz.
+        string temp = SettingsPath + ".tmp";
+
+        File.WriteAllText(temp,
             JsonSerializer.Serialize(settings, JsonOptions));
+
+        File.Move(temp, SettingsPath, true);
     }
 
     // Secilen logoyu veri klasorune kopyalar; boylece orijinal

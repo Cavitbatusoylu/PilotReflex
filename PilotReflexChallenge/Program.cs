@@ -67,10 +67,13 @@ class Program
         }
     }
 
-    // Avalonia configuration, don't remove; also used by visual designer.
+    // Avalonia yapilandirmasi; gorsel tasarimci da kullanir, silmeyin.
+    // Yalnizca Windows altyapisi: Win32 pencere + Skia cizim.
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
-            .UsePlatformDetect()
+            .UseWin32()
+            .UseSkia()
+            .UseHarfBuzz()
 #if DEBUG
             .WithDeveloperTools()
 #endif

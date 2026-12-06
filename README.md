@@ -11,7 +11,7 @@ Mikrosaniye hassasiyetinde ölçüm · Canlı skor ekranı · Otomatik Excel kay
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4)
 ![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12-8B44AC)
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.1.0-38BDF8)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.2.0-38BDF8)
 
 **Dijital Ahi Topluluğu**
 
@@ -237,13 +237,13 @@ dotnet run --project PilotReflexChallenge
 .\Windows-Derle.bat
 ```
 
-`Windows-Derle.bat` aşağıdaki komutu çalıştırır:
+`Windows-Derle.bat` aşağıdaki komutu çalıştırır. Tek dosya ve .NET gerektirmeme ayarları `PilotReflexChallenge.csproj` içindedir:
 
 ```powershell
-dotnet publish PilotReflexChallenge/PilotReflexChallenge.csproj -c Release -r win-x64 `
-  --self-contained true -p:PublishSingleFile=true `
-  -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o Windows-Surumu
+dotnet publish PilotReflexChallenge/PilotReflexChallenge.csproj -c Release -o Windows-Surumu
 ```
+
+Uygulama yalnızca Windows içindir (`net10.0-windows`, `win-x64`). Arayüz Avalonia'nın Windows altyapısıyla (Win32 + Skia) çalışır; Mac ve Linux bileşenleri pakete girmez.
 
 > [!TIP]
 > `PILOTREFLEX_DATA_DIR` ortam değişkeni verilirse uygulama verilerini `Belgeler` yerine o klasöre yazar. Gerçek yarışma kayıtlarına dokunmadan deneme yapmak için kullanışlıdır.
@@ -288,6 +288,12 @@ Hazır exe yaklaşık 110 MB olduğu için GitHub'ın dosya başına 100 MB sın
 3. GitHub'da **Releases → Draft a new release** ile yeni bir etiket (ör. `v1.1.0`) oluşturup `Windows-Surumu\PilotReflexChallenge.exe` dosyasını ekleyin.
 
 ## Sürüm Geçmişi
+
+**1.2.0**
+- Yalnızca Windows: Mac'ten kalan kod ve Mac/Linux arayüz bileşenleri kaldırıldı, exe küçüldü
+- COM portları numara sırasıyla listelenir (COM2, COM10 ...)
+- Ayar dosyası güvenli yazılır; kayıt yarıda kesilse bile bozulmaz
+- Derleme ayarları proje dosyasına taşındı
 
 **1.1.0**
 - Windows sürümü: tek dosya exe, uygulama simgesi ve sürüm bilgisi

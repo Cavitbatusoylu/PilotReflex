@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO.Ports;
 using System.Linq;
-using System.Runtime.Versioning;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
@@ -38,43 +38,42 @@ public static partial class PortDiscovery
         "USB", "FTDIBUS", "BTHENUM", "ACPI"
     };
 
+    // Windows'taki COM portlarinin adlari, numara sirasiyla
+    // (COM2, COM10 ...). Yalnizca port ADLARINI okur.
+    public static string[] GetPortNames()
+    {
+        return SerialPort.GetPortNames()
+            .Where(name => name.StartsWith("COM",
+                StringComparison.OrdinalIgnoreCase))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(PortNumber)
+            .ThenBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+    }
+
+    private static int PortNumber(string name) =>
+        int.TryParse(name.AsSpan(3), out int n)
+            ? n
+            : int.MaxValue;
+
     public static List<PortInfo> Describe(
         IEnumerable<string> portNames)
     {
-        var details = OperatingSystem.IsWindows()
-            ? ReadWindowsDetails()
-            : new Dictionary<string, (string, bool)>();
+        var details = ReadWindowsDetails();
 
         return portNames
             .Select(name =>
-            {
-                if (details.TryGetValue(name,
-                        out var detail))
-                {
-                    return new PortInfo(
-                        name, detail.Item1, detail.Item2);
-                }
-
-                bool usb =
-                    name.Contains("usbserial",
-                        StringComparison.OrdinalIgnoreCase) ||
-                    name.Contains("usbmodem",
-                        StringComparison.OrdinalIgnoreCase);
-
-                return new PortInfo(name, null, usb);
-            })
-            .OrderBy(p => p.Name.StartsWith("COM",
-                    StringComparison.OrdinalIgnoreCase) &&
-                int.TryParse(p.Name.AsSpan(3), out int n)
-                    ? n
-                    : int.MaxValue)
+                details.TryGetValue(name, out var detail)
+                    ? new PortInfo(
+                        name, detail.Item1, detail.Item2)
+                    : new PortInfo(name, null, false))
+            .OrderBy(p => PortNumber(p.Name))
             .ThenBy(p => p.Name, StringComparer.Ordinal)
             .ToList();
     }
 
     // Windows cihaz kayitlarindan COM portlarinin adini okur.
     // Ornek: COM5 -> "USB-SERIAL CH340", USB-seri = evet
-    [SupportedOSPlatform("windows")]
     private static Dictionary<string, (string, bool)>
         ReadWindowsDetails()
     {
@@ -131,7 +130,6 @@ public static partial class PortDiscovery
         return result;
     }
 
-    [SupportedOSPlatform("windows")]
     private static void ReadInstance(
         RegistryKey deviceKey,
         string instance,
@@ -193,7 +191,6 @@ public static partial class PortDiscovery
             .Trim();
     }
 
-    [SupportedOSPlatform("windows")]
     private static RegistryKey? TryOpen(
         RegistryKey parent, string name)
     {
@@ -207,7 +204,6 @@ public static partial class PortDiscovery
         }
     }
 
-    [SupportedOSPlatform("windows")]
     private static string[] SafeSubKeys(RegistryKey key)
     {
         try
