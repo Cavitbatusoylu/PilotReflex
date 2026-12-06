@@ -1,0 +1,175 @@
+PILOT REFLEX CHALLENGE - BENİ OKU
+Dijital Ahi Topluluğu
+
+Bu dosya, uygulamayı yeni bir bilgisayarda çalıştıracak kişi içindir.
+Kurulum yoktur, yalnızca tek bir exe dosyası vardır.
+
+
+1. GEREKENLER
+-------------
+
+- Windows 10 veya Windows 11 (64 bit)
+- PilotReflexChallenge.exe dosyası
+    Bilgisayarınızda yoksa şu adresten indirin:
+    https://github.com/Cavitbatusoylu/PilotReflex/releases/latest
+- ESP32 ölçüm cihazı ve VERİ AKTARABİLEN bir USB kablo
+  (yalnızca şarj eden kablolar çalışmaz)
+- İsteğe bağlı: skor tablosu için projektör veya TV (HDMI)
+
+.NET veya başka bir program kurmanız GEREKMEZ.
+İnternet bağlantısı yalnızca indirme ve sürücü kurulumu için gerekir.
+
+
+2. İLK AÇILIŞ
+-------------
+
+1) PilotReflexChallenge.exe dosyasını bilgisayarda istediğiniz bir
+   klasöre kopyalayın (ör. Masaüstü).
+   USB bellekten doğrudan çalıştırmayın, önce bilgisayara kopyalayın.
+
+2) Dosyaya çift tıklayın.
+
+3) "Windows bilgisayarınızı korudu" uyarısı çıkarsa:
+   "Ek bilgi" yazısına, ardından "Yine de çalıştır" düğmesine basın.
+   (Uygulama dijital olarak imzalı olmadığı için bu uyarı çıkar.
+   Bu, her bilgisayarda yalnızca bir kez olur.)
+
+4) İlk açılış birkaç saniye sürebilir, sonraki açılışlar daha hızlıdır.
+
+İPUCU: Exe'ye sağ tıklayıp "Göster > Masaüstüne gönder (kısayol
+oluştur)" ile masaüstüne kısayol koyabilirsiniz.
+
+
+3. ESP32 CİHAZINI BAĞLAMA
+-------------------------
+
+1) Cihazı USB ile bağlayın.
+2) Port listesinde kart kendiliğinden seçilir
+   (ör. "COM5 - USB-SERIAL CH340").
+3) "Bağlan" düğmesine basın.
+4) Durum satırında YEŞİL renkte "ESP32 bağlı (COMx)" yazısını bekleyin.
+
+Kart listede görünmüyorsa USB-seri sürücüsünü kurmanız gerekir.
+Kartın üzerindeki küçük yonganın adına bakın:
+    CH340 veya CH9102  ->  "CH340 driver" (WCH) diye aratıp kurun
+    CP2102 / CP210x    ->  "CP210x driver" (Silicon Labs) diye aratıp kurun
+Sürücüyü kurduktan sonra kartı çıkarıp tekrar takın.
+
+ÖNEMLİ: Stanttan önce sürücüyü internet varken kurun. Kurulum
+dosyasını yedek olarak USB belleğe de koyun.
+
+
+4. YARIŞMA SIRASINDA
+--------------------
+
+- Adı yazın, Enter. Soyadı yazın, Enter. Deneme başlar.
+- Sonraki denemeleri "DENEMEYİ BAŞLAT" düğmesiyle başlatın.
+- 3 geçerli denemeden sonra sonuç otomatik olarak Excel'e kaydedilir.
+- Erken basış ve süre aşımı geçersiz sayılır, hak yanmaz.
+- "İptal Et" o yarışmacıyı kaydetmeden iptal eder.
+- Yanlış yazılmış isimler "Kayıtlar" penceresinden düzeltilir
+  veya silinir.
+
+Skor ekranı (projektör / TV):
+- Projektörü bağlayıp "Canlı Skor Ekranı" düğmesine basın.
+  İkinci ekran varsa tablo orada tam ekran açılır.
+- Yanlış ekranda açılırsa pencereyi doğru ekrana sürükleyip
+  F11'e basın.
+- Esc: rekor kutlamasını kapatır, sonra tam ekrandan çıkar.
+
+Uygulama açıkken bilgisayar uykuya geçmez ve ekran kararmaz.
+Dizüstü bilgisayarlarda şarj aletini takılı tutun.
+
+
+5. LOGO VE QR KOD (HER BİLGİSAYARDA AYRI)
+-----------------------------------------
+
+Logo ve QR kod ayarları o bilgisayara kaydedilir. Yeni bir
+bilgisayarda bir kez "Ayarlar" penceresinden:
+- Topluluk logosunu seçin,
+- QR kod bağlantısını (Instagram, web sitesi...) girin,
+- "Kaydet"e basın.
+QR kodu telefonla okutup doğru sayfayı açtığını kontrol edin.
+
+
+6. KAYITLAR NEREDE?
+-------------------
+
+Tüm veriler şu klasördedir:
+    Belgeler\PilotReflexChallenge\
+
+Ana penceredeki "Excel Klasörü" düğmesi bu klasörü açar.
+
+    Reflex_YYYY-AA-GG.xlsx  -> o günün sonuçları (her gün yeni dosya)
+    ayarlar.json, logo.*    -> skor ekranı ayarları
+    hata-kaydi.txt          -> yalnızca hata olursa oluşur
+
+GÜN SONUNDA: O günün Excel dosyasını USB belleğe veya buluta
+yedekleyin. Kayıtlar yalnızca o bilgisayarda tutulur.
+
+
+7. BAŞKA BİLGİSAYARA GEÇERKEN
+-----------------------------
+
+Her bilgisayar kendi kayıtlarını tutar; bilgisayarlar arasında
+kendiliğinden aktarım YOKTUR.
+
+Aynı gün başka bir bilgisayarla devam etmek isterseniz
+(sıralama kaldığı yerden sürsün diye):
+1) Eski bilgisayarda uygulamayı kapatın.
+2) Belgeler\PilotReflexChallenge\ klasöründeki o günün
+   Reflex_YYYY-AA-GG.xlsx dosyasını kopyalayın.
+3) Yeni bilgisayarda aynı klasöre yapıştırın
+   (klasör yoksa uygulamayı bir kez açıp kapatın, oluşur).
+4) Uygulamayı açın; kayıtlar ve sıralama geri gelir.
+
+Logo ve QR ayarlarını da taşımak için aynı klasördeki
+ayarlar.json ve logo.* dosyalarını da kopyalayın.
+
+Not: İki bilgisayar AYNI ANDA yarışma yaparsa sıralamaları
+ayrı olur. Tek skor tablosu için tek bilgisayar kullanın.
+
+
+8. SORUN GİDERME
+----------------
+
+Port listesi boş
+    -> Kablo veri kablosu mu? USB sürücüsü kurulu mu? (Bölüm 3)
+    -> Başka bir USB girişine takmayı deneyin.
+
+"ESP32 bekleniyor..." yazısı kalıyor
+    -> Listede doğru port seçili mi? (CH340 / CP210x / USB yazanı seçin)
+    -> Arduino IDE gibi portu kullanan başka bir program açıksa kapatın.
+    -> Kartı çıkarıp takın; uygulama kendiliğinden yeniden bağlanır.
+
+Bağlantı koptu
+    -> Kabloyu kontrol edin. Uygulama aynı porta kendiliğinden
+       yeniden bağlanır; yarışmacının denemeleri kaybolmaz.
+
+"Excel kayıt hatası"
+    -> Günün Excel dosyası Excel'de açık olabilir. Excel'i kapatıp
+       "KAYDI TEKRAR DENE" düğmesine basın. Sonuç kaybolmaz.
+
+"Uygulama zaten açık" uyarısı
+    -> Uygulama zaten çalışıyor; görev çubuğundaki pencereyi kullanın.
+
+Uygulama açılmıyor / Windows engelliyor
+    -> Bölüm 2, madde 3'teki "Yine de çalıştır" adımını uygulayın.
+    -> Antivirüs engelliyorsa exe'yi izin verilenlere ekleyin.
+
+Uygulama beklenmedik şekilde kapandı
+    -> Belgeler\PilotReflexChallenge\hata-kaydi.txt dosyasını
+       geliştiricilere gönderin.
+
+
+9. STANTTAN ÖNCE KONTROL LİSTESİ
+--------------------------------
+
+[ ] Exe stant bilgisayarına kopyalandı ve bir kez açıldı
+[ ] USB sürücüsü kuruldu, kart "ESP32 bağlı" durumuna geçiyor
+[ ] Bir deneme yarışmacısıyla 3 deneme yapıldı, sonra
+    "Kayıtlar" penceresinden silindi
+[ ] Projektör/TV'de canlı skor ekranı açılıyor
+[ ] Logo ve QR kod ayarlandı, QR telefonla test edildi
+[ ] Şarj aleti, yedek USB kablo ve exe'nin bulunduğu
+    USB bellek yanınızda

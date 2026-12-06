@@ -91,6 +91,8 @@ Bu uygulama cihazı USB üzerinden yönetir, sonuçları otomatik olarak Excel'e
    - **CH340 / CH9102** → WCH sürücüsü
    - **CP2102 / CP210x** → Silicon Labs sürücüsü
 
+Uygulamayı başka bir bilgisayarda kuracak kişiler için adım adım kılavuz: [`BENİ OKU.txt`](BENİ%20OKU.txt)
+
 **Sistem gereksinimleri:** Windows 10 veya 11 (64 bit) · boş bir USB girişi · isteğe bağlı olarak ikinci ekran veya projektör
 
 ## Etkinlik Günü Kullanımı
